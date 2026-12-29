@@ -60,6 +60,7 @@
 - [gacts/add-to-release-notes](https://github.com/gacts/add-to-release-notes)
 - [gacts/github-slug](https://github.com/gacts/github-slug)
 - [gacts/run-and-post-run](https://github.com/gacts/run-and-post-run)
+- [git-auto-commit-action](https://github.com/stefanzweifel/git-auto-commit-action) — A GitHub Action that commits and pushes changes made during a workflow run back to the repository, for example regenerated files or lockfile updates.
 - [github-changelog-generator/github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator)
 - [github-community-projects/stale-repos](https://github.com/github-community-projects/stale-repos)
 - [googleapis/release-please-action](https://github.com/googleapis/release-please-action)
