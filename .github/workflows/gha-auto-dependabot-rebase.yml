@@ -21,6 +21,8 @@ concurrency:
 jobs:
   auto-rebase:
     name: rebase oldest outdated dependabot PR
+    # Only run in this repository, not in forks where the secrets are missing.
+    if: ${{ github.repository == 'jylenhof/github-actions-resources' }}
     permissions:
       contents: read # compare PR heads with their base branch
       pull-requests: read # list open Dependabot PRs

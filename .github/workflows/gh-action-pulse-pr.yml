@@ -3,8 +3,9 @@ name: gh-action-pulse PR
 
 on:
   schedule:
-    # Wednesday 12:00 Europe/Paris. GitHub cron is UTC-only: 10:00 UTC during CEST, 11:00 UTC during CET.
-    - cron: '0 10 * * 3'
+    # Wednesday 12:17 Europe/Paris. GitHub cron is UTC-only: 10:17 UTC during CEST, 11:17 UTC during CET.
+    # Off the top of the hour to avoid the peak-load window where scheduled runs are delayed or skipped.
+    - cron: '17 10 * * 3'
   workflow_dispatch:
     inputs:
       mise_version:
@@ -25,6 +26,8 @@ permissions:
 jobs:
   gh-action-pulse-pr:
     name: gh-action-pulse PR
+    # Only run in this repository, not in forks where the secrets are missing.
+    if: ${{ github.repository == 'jylenhof/github-actions-resources' }}
     runs-on: ubuntu-24.04
     environment: github-app
     timeout-minutes: 15

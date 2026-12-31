@@ -6,7 +6,9 @@ on: pull_request
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Queue rather than cancel: a run cancelled mid-way could leave an approval
+  # or auto-merge half-applied, so each run must finish before the next one starts.
+  group: ${{ github.workflow }}-${{ github.ref }} # gha-doctor: ignore[D001]
   cancel-in-progress: false
 defaults:
   run:

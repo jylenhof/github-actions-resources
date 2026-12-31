@@ -38,6 +38,8 @@ defaults:
 jobs:
   upgrade:
     name: Upgrade local mise tools
+    # Only run in this repository, not in forks where the secrets are missing.
+    if: ${{ github.repository == 'jylenhof/github-actions-resources' }}
     runs-on: ubuntu-24.04
     environment: github-app
     timeout-minutes: 10
