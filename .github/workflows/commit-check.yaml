@@ -16,7 +16,8 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  # Cancel superseded PR runs; never cancel a push run on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
     shell: bash --noprofile --norc -eo pipefail {0}
@@ -43,7 +44,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # Required for merge-base checks
+          fetch-depth: 0 # Required for merge-base checks # gha-doctor: ignore[D004]
           persist-credentials: false
 
       - uses: commit-check/commit-check-action@8146fbed48ff5bc6ee925cfd1983469913e69018 # v2.28.1
