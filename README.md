@@ -93,6 +93,7 @@
 - [tj-actions/auto-doc](https://github.com/tj-actions/auto-doc)
 - [vedantmgoyal9/winget-releaser](https://github.com/vedantmgoyal9/winget-releaser)
 - [waheedahmed/enqueue-pullrequest](https://github.com/waheedahmed/enqueue-pullrequest)
+- [zipline-ci/fast-artifact](https://github.com/zipline-ci/fast-artifact)
 
 ### Peter Evans Collection
 
